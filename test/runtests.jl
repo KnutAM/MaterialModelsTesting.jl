@@ -57,7 +57,7 @@ using MaterialModelsTesting:
         end
         
         ϵij = 0.01
-        itersettings = (;tolerance = 1e-14, max_iter = 100)
+        itersettings = (;tolerance = 1e-14, maxiter = 100)
         for (stress_state, ij) in (
                 (UniaxialStress(; itersettings...), (1,1)), (UniaxialStrain(), (1,1)), 
                 (UniaxialNormalStress(; itersettings...), (1,1)), (UniaxialNormalStress(; itersettings...), (2,1)),
