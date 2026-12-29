@@ -184,6 +184,10 @@ function _test_material_differentiation(m::AbstractMaterial, loadinfo)
         @test σv ≈ stressfun(tovector(m))
         @test dσ11_dp ≈ dσ11_dp_num
     end
+    if TB <: Tensor{2,3}
+        @warn "Stress state derivatives not implemented for FiniteStrain in MaterialModelsBase.jl, skipping testing this"
+        return
+    end
     @testset "At ϵsmall, stress state" begin
         ss = UniaxialStress(; tolerance = 1e-10)
         ϵ = get_strain(TB, ϵsmall)

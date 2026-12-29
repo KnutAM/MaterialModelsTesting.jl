@@ -55,7 +55,12 @@ using MaterialModelsTesting:
             @test σ_ss ≈ σ
             @test tovector(s_ss) ≈ tovector(s)
         end
-        
+
+        # =================================================== #
+        # Skip stress state diff tests before StressIteration #
+        # derivatives are supported in MaterialModelsBase.jl  #
+        TB <: Tensor{2,3} && continue
+        # =================================================== #
         ϵij = 0.01
         itersettings = (;tolerance = 1e-14, maxiter = 100)
         for (stress_state, ij) in (
