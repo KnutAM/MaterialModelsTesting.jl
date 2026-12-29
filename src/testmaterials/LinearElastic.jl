@@ -1,7 +1,6 @@
 # Test material implementations
 # * LinearElastic
 # * ViscoElastic
-# TODO: NeoHookean (geometrically nonlinear materials)
 
 # LinearElastic material 
 struct LinearElastic{T} <: AbstractMaterial 
@@ -26,12 +25,12 @@ function MMB.material_response(
 end
 
 MMB.get_vector_length(::LinearElastic) = 2
-function MMB.tovector!(v::Vector, m::LinearElastic; offset = 0)
+function MMB.tovector!(v::AbstractVector, m::LinearElastic; offset = 0)
     v[1 + offset] = m.G
     v[2 + offset] = m.K
     return v
 end
-MMB.fromvector(v::Vector, ::LinearElastic; offset = 0) = LinearElastic(v[1 + offset], v[2 + offset])
+MMB.fromvector(v::AbstractVector, ::LinearElastic; offset = 0) = LinearElastic(v[1 + offset], v[2 + offset])
 
 function MMB.differentiate_material!(
     diff::MaterialDerivatives,
@@ -40,6 +39,6 @@ function MMB.differentiate_material!(
     args...)
     tomandel!(diff.dσdϵ, get_stiffness(m))
 
-    σ_from_p(p::Vector) = tomandel(get_stiffness(fromvector(p, m))⊡ϵ)
+    σ_from_p(p::AbstractVector) = tomandel(get_stiffness(fromvector(p, m))⊡ϵ)
     ForwardDiff.jacobian!(diff.dσdp, σ_from_p, tovector(m))
 end

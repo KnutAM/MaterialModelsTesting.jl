@@ -18,12 +18,12 @@ MMB.get_vector_eltype(::NeoHooke{T}) where {T} = T
 MMB.get_vector_length(::NeoHooke) = 2
 MMB.get_tensorbase(::NeoHooke) = Tensor{2,3}
 
-function MMB.tovector!(v::Vector, m::NeoHooke; offset = 0)
+function MMB.tovector!(v::AbstractVector, m::NeoHooke; offset = 0)
     v[1 + offset] = m.G
     v[2 + offset] = m.K
     return v
 end
-MMB.fromvector(v::Vector, ::NeoHooke; offset = 0) = NeoHooke(v[1 + offset], v[2 + offset])
+MMB.fromvector(v::AbstractVector, ::NeoHooke; offset = 0) = NeoHooke(v[1 + offset], v[2 + offset])
 
 # diff, m, ϵ, state, Δt, cache, extras, dσdϵ
 function MMB.differentiate_material!(
@@ -32,7 +32,7 @@ function MMB.differentiate_material!(
     F::Tensor,
     args...)
     tomandel!(diff.dσdϵ, hessian(defgrad -> free_energy(m, defgrad), F))
-    function P_from_params(params::Vector)
+    function P_from_params(params::AbstractVector)
         m_dual = fromvector(params, m)
         P = gradient(defgrad -> free_energy(m_dual, defgrad), F)
         return tovector(P)
